@@ -1,0 +1,37 @@
+name: Workshop checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Python and sketch simulations
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check Python syntax in every workshop app
+        run: python3 -m compileall -q */workshop-app/python
+
+      # The regression scripts skip sketch simulations when c++ is missing.
+      - name: Require the host compiler
+        run: c++ --version
+
+      - run: python3 -B 104-safe-cracker/test_safe_cracker.py
+      - run: python3 -B 202-anomaly-dial/test_anomaly_dial.py
+      - run: python3 -B 203-rhythm-key/test_rhythm_key.py
+      - run: python3 -B 204-pocket-pet/test_pocket_pet.py
+      - run: python3 -B 205-reflex-lab/test_reflex_lab.py
+      - run: python3 -B 301-beat-the-board/test_beat_the_board.py

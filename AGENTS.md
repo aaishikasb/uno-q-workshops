@@ -18,4 +18,6 @@
   - 203: `python3 -B 203-rhythm-key/test_rhythm_key.py`
   - 204: `python3 -B 204-pocket-pet/test_pocket_pet.py`
   - 205: `python3 -B 205-reflex-lab/test_reflex_lab.py`
+  - 301: `python3 -B 301-beat-the-board/test_beat_the_board.py`
+- The [workshop checks](.github/workflows/ci.yml) run all six scripts on pull requests and pushes to `main`. Install a C++17 compiler as `c++` to include sketch simulations locally.
 - For nontrivial logic without a check, add one small runnable regression check in that workshop. Report App Lab import, board compilation, and physical behavior as unverified unless tested on the UNO Q.
